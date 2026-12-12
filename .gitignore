@@ -17,6 +17,7 @@ env/
 *.key
 *.pem
 secrets.json
+APIKey.txt
 
 # OS & editor artifacts
 .DS_Store
