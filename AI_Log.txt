@@ -1,0 +1,112 @@
+AI Assistance Declaration: I used Google Gemini on December 7, 2026 to assist with verifying Python 3.13 environment compatibility, troubleshooting package installation (yfinance), and structuring Part 1 documentation.
+
+Prompts used:
+
+1. "Help me get started with Project 1 (Environment, APIs, Git, and Data Sourcing) and outline the required setup steps."
+
+2. "I already have Python and VS Code installed; my terminal reports Python 3.13.7. How do I verify my environment and resolve ModuleNotFoundError: No module named 'yfinance'?"
+
+3. "What remaining verification steps and documentation are required to complete Day 1 (Part 1)?"
+
+
+
+I manually verified all AI-generated outputs by running `py -3.13 --version`, `py -3.13 -m pip install yfinance`, `py -3.13 -m pip list`, `py -3.13 -m pip check`, and executing the import test (`import pandas, numpy, matplotlib, sklearn, yfinance`) in both the terminal and a JupyterLab notebook.
+
+All final work, including calculations and scripting, was done by me. I take full responsibility for the accuracy, originality, and completeness of this submission.
+
+
+
+====================================================================
+
+PART 1: ENVIRONMENT SETUP & COMPATIBILITY LOG (WEEK 1 - DAY 1)
+
+====================================================================
+
+
+
+1. Environment & Tools Verified:
+
+- Operating System: Windows
+
+- Python Interpreter: Python 3.13.7 (`py -3.13`)
+
+- Editor & Interactive Environment: Visual Studio Code and JupyterLab
+
+- Required Packages Verified: jupyterlab, pandas, numpy, matplotlib, scikit-learn, yfinance
+
+
+
+2. Compatibility Checks & Troubleshooting Summary (Steps 1.1 - 1.6):
+
+- Issue / Observation:
+
+  During initial environment verification with Python 3.13.7, importing the required libraries failed with `ModuleNotFoundError: No module named 'yfinance'`. Additionally, an early scratch file contained accidental Markdown code fences (` ``` `), causing a `SyntaxError`.
+
+- AI Guidance Received:
+
+  The AI assistant confirmed that Python 3.13.7 satisfies the Python 3.10+ requirement, advised keeping raw Python files free of Markdown formatting, and recommended installing `yfinance` explicitly into the active `py -3.13` interpreter using `py -3.13 -m pip install yfinance`, followed by `pip check` and a JupyterLab notebook import verification.
+
+- Action Taken & Verified Outcome:
+
+  * Installed `yfinance` (version 1.8.0) into the Python 3.13.7 environment via `py -3.13 -m pip install yfinance`.
+
+  * Ran `py -3.13 -c "import pandas, numpy, matplotlib, sklearn, yfinance; print('All imports OK')"` and confirmed the output: `All imports OK`.
+
+  * Ran `py -3.13 -m pip check` and confirmed the output: `No broken requirements found.`
+
+  * Verified `py -3.13 -m pip list` to confirm `jupyterlab`, `pandas`, `numpy`, `matplotlib`, `scikit-learn`, and `yfinance` are installed in the same interpreter.
+
+  * Launched JupyterLab (`py -3.13 -m jupyterlab`), selected the Python 3.13 kernel, ran the five-library import cell without errors, and saved the test notebook (`.ipynb`)
+
+====================================================================
+PART 2: DATA ACQUISITION (ALPHA VANTAGE & YFINANCE)
+====================================================================
+
+[Part 2 - Step 2.1 & 2.2: Alpha Vantage API Setup & Requests Library Verification]
+Date: December 9, 2026
+Actions & Verification Results:
+- Obtained a free personal Alpha Vantage API key (kept strictly confidential and excluded from code, logs, and screenshots).
+- Verified the `requests` library in the active Python 3.13 environment using `py -3.13 -m pip show requests`.
+- Confirmed package details: `requests` Version 2.34.2 installed at `C:\Users\zsharifi-lp\AppData\Local\Programs\Python\Python313\Lib\site-packages`.
+
+[Part 2 - Step 2.3: Daily AAPL Retrieval via Alpha Vantage API]
+Date: December 9, 2026
+Script Path: scripts/fetch_aapl_alpha.py
+Actions & Verification Results:
+- Created `scripts/fetch_aapl_alpha.py` using `https://www.alphavantage.co/query` (`function=TIME_SERIES_DAILY`, `symbol=AAPL`) with secure API key input via `os.getenv("ALPHA_VANTAGE_API_KEY")` and `getpass.getpass()`, a 30-second timeout, and error/rate-limit handling.
+- Initial Run (Unsuccessful Attempt): Encountered a `SyntaxError: invalid syntax` at line 106 caused by a trailing Markdown code fence (` ``` `) left over from copying the template. Removed the trailing line and saved the file.
+- Second Run (Successful Verification): Executed `scripts/fetch_aapl_alpha.py` in Python 3.13.7 and entered the API key securely (masked by `getpass`).
+- Actual Output Recorded:
+  * Status: Success: Retrieved daily data for AAPL from Alpha Vantage.
+  * Total trading-day records: 100
+  * Five most recent trading dates:
+    - 2026-12-09 | Open: 353.5600 | High: 353.8500 | Low: 348.1400 | Close: 352.2700 | Volume: 30481328
+    - 2026-12-08 | Open: 350.6300 | High: 354.7000 | Low: 348.1600 | Close: 354.0500 | Volume: 38083153
+    - 2026-12-07 | Open: 348.8400 | High: 352.1600 | Low: 345.3300 | Close: 349.4600 | Volume: 29713751
+    - 2026-12-04 | Open: 349.7600 | High: 350.9199 | Low: 344.2700 | Close: 345.8700 | Volume: 34402411
+    - 2026-12-03 | Open: 349.4900 | High: 349.4900 | Low: 343.7200 | Close: 346.8500 | Volume: 33543945
+
+AI Interaction Summary (Part 2 - Steps 2.1 to 2.3):
+- Prompt Purpose: Structure `scripts/fetch_aapl_alpha.py` with secure credential handling, troubleshoot the line 106 `SyntaxError`, and understand `getpass` input masking.
+- Evaluation & Use: Fixed the syntax error by removing the trailing Markdown fence, ran the script against the live Alpha Vantage API, and verified the returned 100 trading-day records and recent price values.
+
+
+[Part 2 - Step 2.4 & 2.5: Daily AAPL Retrieval via yfinance & CSV Export]
+Date: December 9, 2026
+Script Path: scripts/fetch_aapl_yfinance.py
+Output CSV Path: data/raw/aapl_sample.csv
+
+Actions & Verification Results:
+- Initial script execution produced no console output and did not create `data/raw/aapl_sample.csv` (`Test-Path data\raw\aapl_sample.csv` returned `False`).
+- Direct test of `yfinance` (`yf.download("AAPL", period="1mo", interval="1d", auto_adjust=False, progress=False)`) confirmed live data availability (`empty: False`, `rows: 21`, columns `Adj Close`, `Close`, `High`, `Low`, `Open`, `Volume` indexed by `Date`).
+- Rewrote `scripts/fetch_aapl_yfinance.py` cleanly in UTF-8 to flatten MultiIndex headers, promote `Date` to a standard column, order columns as `['Date', 'Open', 'High', 'Low', 'Close', 'Adj Close', 'Volume']`, write `data/raw/aapl_sample.csv` with `index=False`, and print summary rows.
+- Final Execution Result:
+  * Saved CSV: F:\Me\2026\CDI\Course\Week49-50-51-52-53\StockMarketProject\data\raw\aapl_sample.csv
+  * Total rows: 21 (2026-11-10 through 2026-12-09)
+  * Columns: ['Date', 'Open', 'High', 'Low', 'Close', 'Adj Close', 'Volume']
+  * Latest trading date (2026-12-09): Open 353.559998 | High 353.844604 | Low 348.140015 | Close 352.269989 | Adj Close 352.269989 | Volume 30576722
+  * `Test-Path data\raw\aapl_sample.csv` returned `True`.
+
+AI Interaction Summary (Part 2 - Steps 2.4 to 2.5):
+- Prompt Purpose: Troubleshoot silent execution and missing `data/raw/aapl_sample.csv`, verify live `yfinance` output, and generate a clean CSV export script.
+- Evaluation & Use: Confirmed `yfinance` returned 21 rows, updated `scripts/fetch_aapl_yfinance.py`, executed it in Python 3.13.7, and verified both the printed rows and file existence.
