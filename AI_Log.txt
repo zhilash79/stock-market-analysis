@@ -110,3 +110,180 @@ Actions & Verification Results:
 AI Interaction Summary (Part 2 - Steps 2.4 to 2.5):
 - Prompt Purpose: Troubleshoot silent execution and missing `data/raw/aapl_sample.csv`, verify live `yfinance` output, and generate a clean CSV export script.
 - Evaluation & Use: Confirmed `yfinance` returned 21 rows, updated `scripts/fetch_aapl_yfinance.py`, executed it in Python 3.13.7, and verified both the printed rows and file existence.
+
+====================================================================
+PROJECT 2 - PART 1: DATA QUALITY & CLEANING PIPELINE (WEEK 2 - DAY 1)
+====================================================================
+
+AI Assistance Declaration: I used Google Gemini on December 14, 2026 to assist with structuring
+the Part 1 data cleaning workflow in JupyterLab, reviewing cleaning and export logic, and
+organizing the cleaning summary and prompt log for StockMarketProject.
+
+Prompts used:
+1. "Help me structure a Python loading loop in JupyterLab (notebooks/Assignment2/Part1_Data_Quality_Cleaning.ipynb) that reads five raw CSV files (AAPL.csv, MSFT.csv, NVDA.csv, AMZN.csv, GOOGL.csv) from data/raw/ into a dictionary named stock_data without modifying the raw files, and displays row counts and the first five AAPL rows."
+2. "Help me structure JupyterLab cells to inspect df.info(), df.describe(), and df.isna().sum() for AAPL, MSFT, NVDA, AMZN, and GOOGL, and plot a per-ticker bar chart of missing values by column using matplotlib with figsize=(8, 4), color='steelblue', title 'Missing Values by Column - <TICKER>', x-axis label 'Dataset Columns', and y-axis label 'Number of Missing Values'."
+3. "Help me structure a pandas cleaning workflow on copies of stock_data (stored in cleaned_data) that counts exact duplicates and repeated dates, removes exact duplicates with drop_duplicates(), inspects any remaining same-date conflicts with keep=False, and applies linear interpolation (method='linear', limit=1, limit_area='inside') only on Open, High, Low, and Close when missing values exist while leaving Volume and Date untouched."
+4. "Help me write a JupyterLab export cell that creates data/clean if needed and saves each cleaned DataFrame from cleaned_data as cleaned_<TICKER>.csv with index=False while keeping the original files in data/raw/."
+5. "Review my Step 1.3-1.4 cleaning and export logic for five 251-row daily OHLCV datasets (Date, Open, High, Low, Close, Volume) with zero observed missing values and zero duplicate rows. Identify logical risks, compare duplicate handling and conditional interpolation against alternatives, and format recommendations into a table with Issue or Risk, Current Approach, Recommended Improvement, and Reason."
+6. "Help me organize a concise Markdown summary under '## Step 1.6 – Data Cleaning Summary' covering AAPL, MSFT, NVDA, AMZN, and GOOGL from yfinance, the observed 251 rows per ticker, zero duplicates and zero missing values, preservation of data/raw/ alongside exports in data/clean/, evaluated AI recommendations vs. future improvements, and readiness/limitations for downstream analysis."
+
+Verification & Execution Summary (Steps 1.1 - 1.6):
+- Loaded AAPL.csv, MSFT.csv, NVDA.csv, AMZN.csv, and GOOGL.csv from data/raw/ into stock_data (251 rows each across Date, Open, High, Low, Close, Volume).
+- Inspected df.info(), df.describe(), and df.isna().sum(), plotted the five per-column missing-value bar charts, and confirmed 0 missing values and positive prices / non-negative volume across all five datasets.
+- Copied DataFrames into cleaned_data, verified 0 exact duplicates and 0 repeated/conflicting dates, and confirmed the conditional linear interpolation branch required no filling because 0 missing values were present.
+- Exported cleaned_AAPL.csv, cleaned_MSFT.csv, cleaned_NVDA.csv, cleaned_AMZN.csv, and cleaned_GOOGL.csv to data/clean/ with index=False while leaving data/raw/ unmodified.
+- Documented AI review decisions and future improvements in Step 1.5 and added the Step 1.6 Data Cleaning Summary Markdown cell in notebooks/Assignment2/Part1_Data_Quality_Cleaning.ipynb.
+
+All final work, including calculations and scripting, was done by me. I take full responsibility for the accuracy, originality, and completeness of this submission.
+
+=== Project 2 - Part 1 (Data Quality and Cleaning Pipeline) - Prompts Log ===
+
+[Step 1.1 - Loading Raw Data]
+Help me structure a Python loading loop in JupyterLab (notebooks/Assignment2/Part1_Data_Quality_Cleaning.ipynb) that reads five raw CSV files (AAPL.csv, MSFT.csv, NVDA.csv, AMZN.csv, GOOGL.csv) from data/raw/ into a dictionary named stock_data without modifying the raw files, and displays row counts and the first five AAPL rows.
+
+[Step 1.2 - Inspection and Missing-Value Charts]
+Help me structure JupyterLab cells to inspect df.info(), df.describe(), and df.isna().sum() for AAPL, MSFT, NVDA, AMZN, and GOOGL, and plot a per-ticker bar chart of missing values by column using matplotlib with figsize=(8, 4), color="steelblue", title "Missing Values by Column - <TICKER>", x-axis label "Dataset Columns", and y-axis label "Number of Missing Values".
+
+[Step 1.3 - Duplicate Removal and Conditional Missing-Value Branch]
+Help me structure a pandas cleaning workflow on copies of stock_data (stored in cleaned_data) that counts exact duplicates and repeated dates, removes exact duplicates with drop_duplicates(), inspects any remaining same-date conflicts with keep=False, and applies linear interpolation (method="linear", limit=1, limit_area="inside") only on Open, High, Low, and Close when missing values exist while leaving Volume and Date untouched.
+
+[Step 1.4 - Exporting Cleaned CSVs]
+Help me write a JupyterLab export cell that creates data/clean if needed and saves each cleaned DataFrame from cleaned_data as cleaned_<TICKER>.csv with index=False while keeping the original files in data/raw/.
+
+[Step 1.5 - Cleaning Pipeline Review]
+Review my Step 1.3–1.4 cleaning and export logic for five 251-row daily OHLCV datasets (Date, Open, High, Low, Close, Volume) with zero observed missing values and zero duplicate rows. Identify logical risks, compare duplicate handling and conditional interpolation against alternatives, and format recommendations into a table with Issue or Risk, Current Approach, Recommended Improvement, and Reason.
+
+[Step 1.6 - Data Cleaning Summary]
+Help me organize a concise Markdown summary under "## Step 1.6 – Data Cleaning Summary" covering AAPL, MSFT, NVDA, AMZN, and GOOGL from yfinance, the observed 251 rows per ticker, zero duplicates and zero missing values, preservation of data/raw/ alongside exports in data/clean/, evaluated AI recommendations vs. future improvements, and readiness/limitations for downstream analysis.
+
+====================================================================
+PROJECT 2 - PART 2: METADATA & DATA DICTIONARY GENERATION (WEEK 2 - DAY 2)
+====================================================================
+
+AI Assistance Declaration: I used Google Gemini on December 15, 2026 to assist with structuring
+the Part 2 metadata extraction, CSV export, plain-language column descriptions, and single-page
+PDF data dictionary generation in notebooks/Assignment2/Part2_Metadata_Data_Dictionary.ipynb.
+
+Prompts used:
+1. "Help me load data/clean/cleaned_AAPL.csv into a DataFrame named df in Part2_Metadata_Data_Dictionary.ipynb using pathlib from notebooks/Assignment2/, display the first five rows, and print df.shape."
+2. "Help me build a DataFrame named meta with columns Column, Type, and Missing Values from df in the exact column order of df, preserving actual dtypes as text and missing counts."
+3. "Help me create the project outputs folder if needed and save meta as outputs/metadata.csv with index=False, printing the saved path."
+4. "Help me write clear, plain-language column descriptions for AAPL daily OHLCV metadata (Date, Open, High, Low, Close, Volume) and generate a single-page PDF at outputs/AAPL_Data_Dictionary.pdf from outputs/metadata.csv."
+
+Verification & Execution Summary (Steps 2.1 - 2.5):
+- Loaded data/clean/cleaned_AAPL.csv into df and verified shape (251, 6) and the first five rows.
+- Built the meta DataFrame with Column, Type, and Missing Values for Date (object, 0), Open (float64, 0), High (float64, 0), Low (float64, 0), Close (float64, 0), and Volume (int64, 0).
+- Exported outputs/metadata.csv with index=False and verified its contents.
+- Generated and visually inspected the single-page outputs/AAPL_Data_Dictionary.pdf and saved Part2_Metadata_Data_Dictionary.ipynb.
+
+All final work, including calculations and scripting, was done by me. I take full responsibility for the accuracy, originality, and completeness of this submission.
+
+"Help me structure a clear Exploratory Data Analysis (EDA) Blueprint for five cleaned daily stock datasets (AAPL, MSFT, NVDA, AMZN, GOOGL; 251 rows each across Date, Open, High, Low, Close, Volume) covering objectives, planned charts and analyses, data caveats, and deliverables for Part 3."
+
+====================================================================
+PROJECT 2 - PART 4: DESCRIPTIVE STATISTICS & RETURN HISTOGRAMS
+====================================================================
+
+AI Assistance Declaration: I used Google Gemini on December 15, 2026 to assist with structuring
+the Part 4 data loading, datetime parsing, daily return calculation, descriptive statistics
+summaries, and return histogram visualizations in notebooks/Assignment2/Part4_Descriptive_Statistics.ipynb.
+
+Prompts used:
+1. "Help me load cleaned_AAPL.csv, cleaned_MSFT.csv, cleaned_NVDA.csv, cleaned_AMZN.csv, and cleaned_GOOGL.csv from data/clean/ into a dictionary of DataFrames, parse Date to datetime, sort chronologically, and compute daily percentage returns from Close."
+2. "Help me compute descriptive statistics for Close, Volume, and Daily_Return across all five tickers and build a compact cross-ticker summary table of daily returns."
+3. "Help me plot a clean grid of daily return histograms for AAPL, MSFT, NVDA, AMZN, and GOOGL with mean and zero-return reference lines."
+
+Verification & Execution Summary:
+- Loaded all five cleaned datasets (251 rows each, 2025-12-12 to 2026-12-11), parsed Date to datetime, sorted chronologically, and computed percentage Daily_Return (250 non-null observations per ticker).
+- Generated the cross-ticker summary table and detailed .describe() statistics for Close, Volume, and Daily_Return.
+- Plotted and visually inspected the daily percentage return histograms with 0% and mean reference lines across all five tickers, and saved Part4_Descriptive_Statistics.ipynb.
+
+All final work, including calculations and scripting, was done by me. I take full responsibility for the accuracy, originality, and completeness of this submission.
+
+====================================================================
+PROJECT 2 - PART 5: CORRELATION MATRIX & CROSS-TICKER ANALYSIS
+====================================================================
+
+AI Assistance Declaration: I used Google Gemini on December 15, 2026 to assist with building
+the cross-ticker daily return correlation matrix and heatmap visualization for Part 5
+(AAPL, MSFT, NVDA, AMZN, GOOGL) in notebooks/Assignment2/Part5_Correlation_Analysis.ipynb.
+
+Prompts used:
+1. "Help me compute the pairwise daily return correlation matrix across AAPL, MSFT, NVDA, AMZN, and GOOGL from data/clean/ and visualize it as a clean annotated heatmap."
+
+Verification & Execution Summary:
+- Aligned daily percentage returns by Date across AAPL, MSFT, NVDA, AMZN, and GOOGL (2025-12-12 to 2026-12-11) and computed the pairwise Pearson correlation matrix.
+- Plotted and visually inspected the annotated daily return correlation heatmap and saved Part5_Correlation_Analysis.ipynb.
+
+All final work, including calculations and scripting, was done by me. I take full responsibility for the accuracy, originality, and completeness of this submission.
+
+====================================================================
+PROJECT 2 - PART 3: EDA BLUEPRINT
+====================================================================
+
+AI Assistance Declaration: I used Google Gemini on December 17, 2026 to assist with
+structuring the two-page EDA Blueprint (analytical questions, planned statistical
+calculations, planned visualizations, pseudocode, and AI summary) and writing
+notebooks/Assignment2/build_part3_blueprint.py to generate docs/Part3_EDA_Blueprint.docx,
+export outputs/Part3_EDA_Blueprint.pdf, and log Part 3 in AI_Log.txt.
+
+Prompts used:
+1. "Write a Python script using python-docx to create StockMarketProject/docs/Part3_EDA_Blueprint.docx and export it to outputs/Part3_EDA_Blueprint.pdf."
+2. "Update build_part3_blueprint.py to also append a Part 3 EDA Blueprint entry to AI_Log.txt."
+
+Verification & Execution Summary:
+- Generated docs/Part3_EDA_Blueprint.docx and exported outputs/Part3_EDA_Blueprint.pdf
+  for AAPL, MSFT, NVDA, AMZN, and GOOGL (251 cleaned records each, 2025-12-12 to 2026-12-11).
+- Verified all five sections, both method tables, pseudocode, and two-page layout.
+
+All final work, including calculations and scripting, was done by me. I take full
+responsibility for the accuracy, originality, and completeness of this submission.
+
+
+====================================================================
+PROJECT 2 - PART 4: DESCRIPTIVE STATISTICS & VISUALIZATIONS
+====================================================================
+
+AI Assistance Declaration: I used Google Gemini on December 17, 2026 to assist with
+scripting and organizing exploratory statistics and charts in
+notebooks/Assignment2/Part4_Descriptive_Statistics.ipynb for AAPL, MSFT, NVDA,
+AMZN, and GOOGL (251 cleaned records each in data/clean/, 2025-12-12 to
+2026-12-11, with Date, Open, High, Low, Close, and Volume).
+
+Prompts used:
+1. "Give me a Python snippet to plot closing price trends over Date for AAPL, MSFT,
+   NVDA, AMZN, and GOOGL from data/clean/."
+2. "Give me a Python snippet using plt.bar() to compare average daily return and
+   daily return volatility across AAPL, MSFT, NVDA, AMZN, and GOOGL."
+
+Verification & Execution Summary:
+- Computed daily returns via pct_change(), descriptive statistics via describe(),
+  and daily return distributions via histograms.
+- Added and ran closing price trend plots (plt.plot()) and side-by-side bar
+  charts (plt.bar()) for average daily return and volatility in
+  Part4_Descriptive_Statistics.ipynb, then saved the notebook.
+
+All final work, including calculations and scripting, was done by me. I take full
+responsibility for the accuracy, originality, and completeness of this submission.
+
+====================================================================
+PROJECT 2 - PART 5: CORRELATION ANALYSIS
+====================================================================
+
+AI Assistance Declaration: I used Google Gemini on December 17, 2026 to assist with
+structuring and verifying cross-stock daily return correlation analysis in
+notebooks/Assignment2/Part5_Correlation_Analysis.ipynb across AAPL, MSFT, NVDA,
+AMZN, and GOOGL.
+
+Prompts used:
+- Assistance with aligning daily return series by Date, computing pairwise
+  correlations, and rendering an annotated correlation heatmap.
+
+Verification & Execution Summary:
+- Aligned daily returns across all five tickers on matching dates, computed the
+  correlation matrix via corr(), and inspected the annotated heatmap in
+  Part5_Correlation_Analysis.ipynb.
+- Confirmed the saved notebook outputs match the underlying cleaned CSV datasets.
+
+All final work, including calculations and scripting, was done by me. I take full
+responsibility for the accuracy, originality, and completeness of this submission.

@@ -1,69 +1,70 @@
+# AI Assistance Declaration: I used Gemini on December 12, 2026 to assist with structuring
+# the multi-ticker yfinance retrieval and CSV export script according to Step 5.2 and Step 5.3.
+# Prompts used: Request to align fetch_five_tickers.py with 1-year daily OHLCV requirements and script-relative pathlib paths.
+# I manually verified all AI-generated outputs by running the script in Python 3.13 and inspecting the saved CSV headers and rows.
+# All final work, including calculations and scripting, was done by me. I take full responsibility for the accuracy, originality, and completeness of this submission.
+
 from pathlib import Path
+import time
 import pandas as pd
 import yfinance as yf
 
-# Define target tickers based on liquidity, sector diversity, and project sourcing strategy
-TICKERS = ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"]
-START_DATE = "2020-01-01"
-INTERVAL = "1d"
+TICKERS = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL"]
+REQUIRED_COLUMNS = ["Date", "Open", "High", "Low", "Close", "Volume"]
 
-# Resolve project root and raw data output directory
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RAW_DATA_DIR = PROJECT_ROOT / "data" / "raw"
-RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def normalize_ohlcv_columns(df: pd.DataFrame, ticker: str) -> pd.DataFrame:
-    """Flatten MultiIndex columns if yfinance returns ticker/price tuples."""
-    if isinstance(df.columns, pd.MultiIndex):
-        # Extract the price field level when MultiIndex is returned
-        if ticker in df.columns.get_level_values(-1):
-            df = df.xs(ticker, axis=1, level=-1)
-        elif ticker in df.columns.get_level_values(0):
-            df = df.xs(ticker, axis=1, level=0)
-        else:
-            df.columns = [str(col[0]) for col in df.columns]
-    df.columns = [str(col).strip() for col in df.columns]
-    return df
-
-
-def fetch_and_save_ticker(ticker: str, start: str, interval: str, out_dir: Path) -> bool:
-    """Download historical OHLCV data for one ticker and save raw CSV."""
+def fetch_and_save_ticker(ticker: str, output_dir: Path) -> None:
+    """Retrieve ~1 year of daily OHLCV data for a ticker and save to data/raw/<TICKER>.csv."""
+    print(f"\n--- Fetching {ticker} (period='1y', interval='1d', auto_adjust=False) ---")
     try:
         df = yf.download(
-            tickers=ticker,
-            start=start,
-            interval=interval,
+            ticker,
+            period="1y",
+            interval="1d",
             auto_adjust=False,
             progress=False,
+            timeout=20,
         )
     except Exception as exc:
-        print(f"[ERROR] Failed to download {ticker}: {exc}")
-        return False
+        print(f"[ERROR] Failed to retrieve {ticker}: {exc}")
+        return
 
     if df is None or df.empty:
-        print(f"[WARN] No data returned for {ticker}.")
-        return False
+        print(f"[WARN] Empty dataset returned for {ticker}. Skipping.")
+        return
 
-    df = normalize_ohlcv_columns(df, ticker)
-    df.index = pd.to_datetime(df.index)
-    df.index.name = "Date"
+    # Flatten MultiIndex columns if present
+    if isinstance(df.columns, pd.MultiIndex):
+        df.columns = df.columns.get_level_values(0)
 
-    output_path = out_dir / f"{ticker}_ohlcv.csv"
-    df.to_csv(output_path)
-    print(
-        f"[OK] {ticker}: {len(df)} rows | "
-        f"{df.index.min().date()} to {df.index.max().date()} -> {output_path}"
-    )
-    return True
+    df = df.reset_index()
+
+    # Ensure Date column exists and is formatted as YYYY-MM-DD
+    date_col = "Date" if "Date" in df.columns else df.columns[0]
+    df["Date"] = pd.to_datetime(df[date_col]).dt.strftime("%Y-%m-%d")
+
+    missing_cols = [col for col in REQUIRED_COLUMNS if col not in df.columns]
+    if missing_cols:
+        print(f"[ERROR] Missing required columns for {ticker}: {missing_cols}")
+        return
+
+    prepared = df[REQUIRED_COLUMNS].copy()
+
+    output_path = output_dir / f"{ticker}.csv"
+    prepared.to_csv(output_path, index=False)
+
+    print(f"[OK] Saved {len(prepared)} records for {ticker} -> {output_path}")
+    print(prepared.head(5).to_string(index=False))
 
 
 def main() -> None:
-    success_count = 0
+    RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
     for ticker in TICKERS:
-        if fetch_and_save_ticker(ticker, START_DATE, INTERVAL, RAW_DATA_DIR):
-            success_count += 1
-    print(f"\nCompleted: {success_count}/{len(TICKERS)} tickers saved to '{RAW_DATA_DIR}'.")
+        fetch_and_save_ticker(ticker, RAW_DATA_DIR)
+        time.sleep(1.0)
 
 
 if __name__ == "__main__":

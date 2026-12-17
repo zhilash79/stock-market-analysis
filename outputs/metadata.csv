@@ -1,0 +1,7 @@
+Column,Type,Missing Values
+Date,object,0
+Open,float64,0
+High,float64,0
+Low,float64,0
+Close,float64,0
+Volume,int64,0

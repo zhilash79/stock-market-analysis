@@ -1,0 +1,6 @@
+Ticker,Status,Records,Missing_Values,Invalid_Dates,Duplicate_Dates,Gaps_Over_3_Days,Invalid_OHLC_Rows,Negative_Volume_Rows
+AAPL,PASS,251,0,0,0,7,0,0
+MSFT,PASS,251,0,0,0,7,0,0
+NVDA,PASS,251,0,0,0,7,0,0
+AMZN,PASS,251,0,0,0,7,0,0
+GOOGL,PASS,251,0,0,0,7,0,0
