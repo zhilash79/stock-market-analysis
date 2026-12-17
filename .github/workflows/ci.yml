@@ -1,0 +1,34 @@
+name: Stock Market Analytics CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validate scripts and notebooks
+        run: |
+          python -m compileall -q .
+          python -c "import glob, nbformat; nbs = glob.glob('notebooks/**/*.ipynb', recursive=True); assert nbs, 'No notebooks found'; [nbformat.read(p, as_version=4) for p in nbs]; print(f'Validated {len(nbs)} notebooks.')"
+
+      - name: Verify Part 4 return histograms
+        run: |
+          python -c "from pathlib import Path; tickers = ['AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL']; missing_root = [t for t in tickers if not Path(f'outputs/{t}_Return_Histogram.png').exists()]; missing_nb = [t for t in tickers if not Path(f'notebooks/Assignment2/outputs/{t}_Return_Histogram.png').exists()]; assert not missing_root, f'Missing in outputs/: {missing_root}'; assert not missing_nb, f'Missing in notebooks/Assignment2/outputs/: {missing_nb}'; print('All 10 histogram files verified.')"
