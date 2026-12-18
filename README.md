@@ -20,3 +20,16 @@ py -3.13 scripts/fetch_aapl_alpha.py
 py -3.13 scripts/fetch_aapl_yfinance.py
 ```
 Provide the Alpha Vantage API key via the `ALPHA_VANTAGE_API_KEY` environment variable or the hidden terminal prompt (`getpass`) without storing credentials in source code.
+## Project 2: Stock Market Analytics (Data Cleaning to Correlation Mapping)
+
+Analyzes five U.S. equities (**AAPL**, **MSFT**, **NVDA**, **AMZN**, **GOOGL**) across the full submission scope:
+- **Data Cleaning & Metadata:** Aligned trading dates, missing-value handling, ticker/source metadata, and row-count checks.
+- **EDA Planning:** Analytical questions, target metrics, and planned visual checks.
+- **Statistical Analysis:** Descriptive return statistics and daily return histograms (`outputs/*_Return_Histogram.png`).
+- **Correlation Mapping (Part 5):** Merged closing-price DataFrame, daily return series, Pearson/Spearman correlation matrices, heatmap, and pair plot.
+
+### Key Artifacts
+- `outputs/return_correlation_pearson.csv` & `outputs/return_correlation_spearman.csv`
+- `outputs/Correlation_Heatmap_Returns.png`
+- `outputs/Correlation_PairPlot_Returns.png`
+- Mirrored notebook outputs under `notebooks/Assignment2/outputs/` (when present)
