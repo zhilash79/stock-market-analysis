@@ -28,6 +28,10 @@ jobs:
         run: |
           python -m compileall -q .
           python -c "import glob, nbformat; nbs = glob.glob('notebooks/**/*.ipynb', recursive=True); assert nbs, 'No notebooks found'; [nbformat.read(p, as_version=4) for p in nbs]; print(f'Validated {len(nbs)} notebooks.')"
+      
+      - name: Verify Part 5 correlation artifacts
+        run: |
+          python -c "from pathlib import Path; required = ['outputs/return_correlation_pearson.csv', 'outputs/return_correlation_spearman.csv', 'outputs/Correlation_Heatmap_Returns.png', 'outputs/Correlation_PairPlot_Returns.png']; missing = [p for p in required if not Path(p).exists() or Path(p).stat().st_size == 0]; assert not missing, f'Missing or empty Part 5 artifacts: {missing}'; print('All Part 5 correlation artifacts verified.')"
 
       - name: Verify Part 4 return histograms
         run: |
