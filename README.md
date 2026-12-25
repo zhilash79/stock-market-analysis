@@ -33,3 +33,9 @@ Analyzes five U.S. equities (**AAPL**, **MSFT**, **NVDA**, **AMZN**, **GOOGL**) 
 - `outputs/Correlation_Heatmap_Returns.png`
 - `outputs/Correlation_PairPlot_Returns.png`
 - Mirrored notebook outputs under `notebooks/Assignment2/outputs/` (when present)
+
+## AI-Assisted Code Review & Edge Cases (`src/etl_pipeline.py`)
+
+- Replaced strict `dropna(thresh=10)` row pruning with required-key filtering (`Date`, `Ticker`, `Close`) while keeping `thresh` eligibility in logs, preserving all `1,255` rows (`251` per ticker) in `data/final/etl_output.csv`.
+- Verified edge cases for missing input files, malformed dates (`errors="coerce"`), empty `Close` values, and duplicate `(Ticker, Date)` keys.
+- Full review notes are documented in the Assignment 3 appendix.
